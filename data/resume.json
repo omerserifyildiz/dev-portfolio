@@ -4,9 +4,9 @@
       "name": "Ömer Şerif Yıldız",
       "label": "Yazılım Geliştirme Uzmanı",
       "email": "omerserifyildiz@outlook.com.tr",
-      "summary": "Sektörde edindiğim pratik saha deneyimini, güncel yazılım mimarileriyle birleştiren bir Full Stack Yazılım Uzmanıyım. ASP.NET Core MVC, Dapper ve MSSQL teknolojileriyle performans, güvenilirlik ve sürdürülebilirlik odaklı backend çözümleri geliştiriyor; React ile kullanıcı deneyimi yüksek, mobil uyumlu ve ölçeklenebilir arayüzler tasarlıyorum. ERP entegrasyonları, özel işlevsel modüller ve kurumsal raporlama sistemleri başta olmak üzere, iş ihtiyaçlarına doğrudan değer üreten uçtan uca yazılım çözümleri geliştirme konusunda yetkinliğe sahibim.",
+      "summary": "2022'den beri kurumsal yazılım ve ERP tarafında çalışıyorum. Bambi Yatak'ta üretimden muhasebeye birçok birim için C#, ASP.NET Core Web API, React ve MS SQL ile kurumsal modüller geliştiriyorum; Logo Netsis ERP'yi hem danışman hem geliştirici tarafından biliyorum. Kişisel projem Football Kit Club'ı Next.js ve Cloudflare üzerinde tek başıma geliştirip yayına aldım.",
       "location": "İzmir, Türkiye",
-      "website": "https://github.com/omerserifyildiz",
+      "website": "https://footballkitclub.com",
       "social": {
         "github": "https://github.com/omerserifyildiz",
         "linkedin": "https://www.linkedin.com/in/omerserifyildiz"
@@ -16,59 +16,98 @@
       {
         "company": "Bambi Yatak",
         "position": "Yazılım Geliştirme Uzmanı",
-        "period": "Ağustos 2024 - Günümüz",
-        "description": "Kurumsal ERP süreçleri, fabrika otomasyon modülleri ve React tabanlı arayüzlerin geliştirilmesi."
+        "period": "Ağustos 2024 – Günümüz",
+        "description": "Üretim, bakım, sevkiyat, satış, satış sonrası hizmetler, muhasebe ve İK birimleri için kurumsal web uygulamaları.",
+        "highlights": [
+          "ASP.NET Core Web API ve React ile 10'dan fazla kurumsal modülü ihtiyaç analizinden canlıya alıma kadar geliştirdim.",
+          "300'den fazla personelin kullandığı Personel Geri Bildirim Sistemi'ni uçtan uca sahiplendim.",
+          "Logo Netsis ERP entegrasyonlarını NetOpenX REST servisleri ve stored procedure tabanlı veri katmanıyla kurdum.",
+          "MS SQL Server'da indeksleme ve sorgu optimizasyonuyla yavaş çalışan kritik raporları hızlandırdım."
+        ]
       },
       {
         "company": "Planet Yazılım",
-        "position": "Yazılım Proje & Destek Uzmanı",
-        "period": "Aralık 2021 - Ağustos 2024",
-        "description": "Yazılım projelerinin planlanması, müşteri gereksinimlerinin analizi ve geliştirme süreçlerinin yürütülmesi."
+        "position": "Yazılım Proje ve Destek Uzmanı",
+        "period": "Ocak 2022 – Ağustos 2024",
+        "description": "Logo Netsis ERP kurulum, yapılandırma, raporlama ve destek.",
+        "highlights": [
+          "Kurumsal müşterilerde Logo Netsis ERP kurulum ve canlıya alım süreçlerini yürüttüm.",
+          "T-SQL ile müşteri ihtiyacına özel raporlar ve sorgular geliştirdim.",
+          "HTML ve CSS ile fatura şablonları tasarlayıp ERP'ye entegre ettim."
+        ]
       },
       {
-        "company": "Metot Bağımsız Denetim",
-        "position": "İdari Operasyonlar Uzmanı",
-        "period": "Mart 2019 - Kasım 2021",
-        "description": "Kurumsal süreçlerin takibi ve idari operasyonların yürütülmesi."
+        "company": "Metot Bağımsız Denetim ve Danışmanlık",
+        "position": "İdari İşler Elemanı",
+        "period": "Mart 2019 – Kasım 2021",
+        "description": "Bağımsız denetim ve danışmanlık firmasında idari ve operasyonel süreçler.",
+        "highlights": [
+          "Luca muhasebe yazılımında muhasebe fişi girişleri; mali müşavir ve denetçi ekibine operasyonel destek.",
+          "Vergi dairesi ve ticaret odası nezdindeki işlemler ve evrak süreçleri."
+        ]
       }
     ],
     "education": [
       {
-        "institution": "İzmir Kâtip Çelebi Üniversitesi",
-        "area": "Yazılım Mühendisliği (Yüksek Lisans)",
-        "period": "2024 - Devam Ediyor"
-      },
-      {
-        "institution": "Anadolu Üniversitesi",
-        "area": "Bilgisayar Programcılığı",
-        "period": "2022 - Devam Ediyor"
+        "institution": "Atatürk Üniversitesi",
+        "area": "Bilgisayar Programcılığı (Ön Lisans)",
+        "period": "2022 – 2026"
       },
       {
         "institution": "İzmir Demokrasi Üniversitesi",
         "area": "İşletme (Lisans)",
-        "period": "2017 - 2021"
+        "period": "2017 – 2021"
       },
       {
         "institution": "Anadolu Üniversitesi",
-        "area": "Web Tasarımı ve Kodlama (Önlisans)",
-        "period": "2017 - 2019"
+        "area": "Web Tasarımı ve Kodlama (Ön Lisans)",
+        "period": "2021"
       }
     ],
     "projects": [
       {
+        "name": "Football Kit Club",
+        "tech": "Next.js, React, TypeScript, Cloudflare Workers, D1, R2, Drizzle ORM",
+        "period": "2026 – Devam ediyor",
+        "url": "https://footballkitclub.com",
+        "description": "Forma kültürü için TR/EN iki dilli topluluk platformu. Tasarımdan yayına tek başıma geliştirdim: katmanlı mimari, rol ve izin tabanlı yetkilendirme, Google OAuth ve e-posta doğrulamalı üyelik, Vitest testleri ve her push'ta lint, typecheck ve testleri koşan GitHub Actions hattı."
+      },
+      {
         "name": "Turkquality Personel Geri Bildirim Sistemi",
-        "tech": "React, MS SQL, Dapper",
-        "description": "Firma personelleri için Geri Bildirim Giriş Ekranı, yönetim tarafı için ise Süreç Takip ve Raporlama Paneli olmak üzere iki ayrı modülü uçtan uca geliştirdim. Backend tarafında MS SQL ve Dapper altyapısını kurgularken, frontend arayüzlerini React ile mobil uyumlu olarak hayata geçirdim."
+        "tech": "React, Dapper, MS SQL Server",
+        "description": "Personel için geri bildirim ekranı, yönetim için süreç takip ve raporlama paneli. Paydaş görüşmelerinden canlıya alıma kadar tek başıma yürüttüm; bugün 300'den fazla personel aktif kullanıyor."
+      },
+      {
+        "name": "Logo Netsis ERP Entegrasyonları",
+        "tech": "ASP.NET Core Web API, NetOpenX REST, T-SQL, Swagger",
+        "description": "Kurumsal uygulamalar ile Logo Netsis arasındaki veri akışı için NetOpenX REST servisleri ve stored procedure tabanlı veri katmanı. Değişikliklerin izlenebilirliği için sürüm yönetimi ve dokümantasyon modülü, API'ler için Swagger dokümantasyonu."
       }
     ],
     "certificates": [
-      "Developing SQL Databases (Microsoft)",
-      "C# ile Algoritma ve Programlama (Turkcell)",
-      "Logo Netsis 3 Enterprise & Bordro Uzmanlığı",
-      "Service Management Administrator"
+      "Yapay Zekâ ve Makine Öğrenmesi — YÖK, 2026",
+      "Siber Güvenlik ve Kişisel Verilerin Korunması — İzmir Ticaret Borsası, 2026",
+      "C# ile Algoritma ve Programlama — Turkcell Geleceği Yazanlar, 2025",
+      "Logo Netsis 3 Enterprise — Logo Yazılım, 2023",
+      "Logo Netsis 3 Bordro — Logo Yazılım",
+      "Logo Mind Insight Temel Seviye — Logo Yazılım",
+      "SQL Veritabanı Geliştirme ve T-SQL ile Veri Sorgulama — Microsoft, 2022"
     ],
     "skills": [
-      "ASP.NET Core MVC", "MS SQL Server", "Next.js 14", "React.js", "JavaScript", "HTML/CSS", "Dapper", "C#"
+      "C#",
+      ".NET",
+      "ASP.NET Core Web API",
+      "Entity Framework Core",
+      "Dapper",
+      "MS SQL Server",
+      "T-SQL",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Cloudflare Workers",
+      "GitHub Actions",
+      "Logo Netsis ERP",
+      "Git"
     ],
     "interface": {
       "about": "Hakkımda",
@@ -77,17 +116,18 @@
       "projects": "Projeler",
       "certificates": "Sertifikalar",
       "stack": "Yetenekler",
+      "visit": "Siteyi aç",
       "version": "SÜRÜM"
     }
   },
   "en": {
     "basics": {
       "name": "Ömer Şerif Yıldız",
-      "label": "Full Stack Software Developer",
+      "label": "Software Development Specialist",
       "email": "omerserifyildiz@outlook.com.tr",
-      "summary": "Full Stack Software Specialist blending practical field experience with contemporary software architectures. Expert in building robust, high-performance backends using ASP.NET Core MVC, Dapper, and MSSQL, while crafting intuitive, scalable, and mobile-first React interfaces. Proven track record in delivering end-to-end solutions that drive business value, including complex ERP integrations, custom business modules, and corporate reporting systems.",
+      "summary": "I have been building business software and working around ERP systems since 2022. At Bambi Yatak I develop internal modules for departments from production to accounting with C#, ASP.NET Core Web API, React and MS SQL, and I know Logo Netsis ERP from both the consultant and the developer side. On my own time I built and shipped Football Kit Club, a community platform running on Next.js and Cloudflare.",
       "location": "Izmir, Turkey",
-      "website": "https://github.com/omerserifyildiz",
+      "website": "https://footballkitclub.com",
       "social": {
         "github": "https://github.com/omerserifyildiz",
         "linkedin": "https://www.linkedin.com/in/omerserifyildiz"
@@ -96,60 +136,99 @@
     "experience": [
       {
         "company": "Bambi Yatak",
-        "position": "Full Stack Software Developer",
-        "period": "August 2024 - Present",
-        "description": "Development of corporate ERP processes, factory automation modules, and React-based interfaces."
+        "position": "Software Development Specialist",
+        "period": "August 2024 – Present",
+        "description": "Internal web applications for production, maintenance, shipping, sales, after-sales, accounting and HR.",
+        "highlights": [
+          "Built and shipped more than 10 internal modules with ASP.NET Core Web API and React, from requirements to production.",
+          "Owned the Staff Feedback System end to end; it is actively used by over 300 employees.",
+          "Built the Logo Netsis ERP integrations on NetOpenX REST services and a stored procedure based data layer.",
+          "Sped up slow, business-critical reports on MS SQL Server through indexing and query optimization."
+        ]
       },
       {
         "company": "Planet Yazılım",
         "position": "Software Project & Support Specialist",
-        "period": "December 2021 - August 2024",
-        "description": "Planned software projects, analyzed client requirements, and executed development processes."
+        "period": "January 2022 – August 2024",
+        "description": "Logo Netsis ERP implementation, configuration, reporting and support.",
+        "highlights": [
+          "Ran Logo Netsis ERP installations and go-lives for corporate customers.",
+          "Wrote custom reports and queries in T-SQL for customer needs.",
+          "Designed invoice templates in HTML and CSS and integrated them into the ERP."
+        ]
       },
       {
-        "company": "Metot Bağımsız Denetim",
-        "position": "Administrative Operations Specialist",
-        "period": "March 2019 - November 2021",
-        "description": "Tracking corporate processes and executing administrative operations."
+        "company": "Metot Independent Audit & Consulting",
+        "position": "Administrative Staff",
+        "period": "March 2019 – November 2021",
+        "description": "Administrative and operational work at an independent audit and consulting firm.",
+        "highlights": [
+          "Accounting voucher entry in Luca accounting software; operational support to the CPA and audit team.",
+          "Handled filings and paperwork with the tax office and the chamber of commerce."
+        ]
       }
     ],
     "education": [
       {
-        "institution": "Izmir Katip Celebi University",
-        "area": "Software Engineering (Master's Degree)",
-        "period": "2024 - Present"
-      },
-      {
-        "institution": "Anadolu University",
-        "area": "Computer Programming",
-        "period": "2022 - Present"
+        "institution": "Atatürk University",
+        "area": "Computer Programming (Associate Degree)",
+        "period": "2022 – 2026"
       },
       {
         "institution": "Izmir Demokrasi University",
         "area": "Business Administration (Bachelor's Degree)",
-        "period": "2017 - 2021"
+        "period": "2017 – 2021"
       },
       {
         "institution": "Anadolu University",
         "area": "Web Design and Coding (Associate Degree)",
-        "period": "2017 - 2019"
+        "period": "2021"
       }
     ],
     "projects": [
       {
+        "name": "Football Kit Club",
+        "tech": "Next.js, React, TypeScript, Cloudflare Workers, D1, R2, Drizzle ORM",
+        "period": "2026 – Present",
+        "url": "https://footballkitclub.com",
+        "description": "A bilingual (TR/EN) community platform for football kit culture. Built it alone from design to launch: layered architecture, role and permission based authorization, Google OAuth and email-verified sign-up, Vitest tests and a GitHub Actions pipeline running lint, typecheck and tests on every push."
+      },
+      {
         "name": "Turkquality Staff Feedback System",
-        "tech": "React, MS SQL, Dapper",
-        "description": "I spearheaded the full-stack development of a dual-module system featuring a feedback portal for employees and a reporting dashboard for management. I built the backend on MS SQL and Dapper architecture, and delivered fully mobile-responsive user interfaces using React."
+        "tech": "React, Dapper, MS SQL Server",
+        "description": "A feedback screen for employees and a tracking and reporting panel for management. Took it from stakeholder interviews to production on my own; more than 300 employees use it today."
+      },
+      {
+        "name": "Logo Netsis ERP Integrations",
+        "tech": "ASP.NET Core Web API, NetOpenX REST, T-SQL, Swagger",
+        "description": "Data flow between internal applications and Logo Netsis through NetOpenX REST services and a stored procedure based data layer. A release and documentation module for traceability, plus Swagger documentation for the APIs."
       }
     ],
     "certificates": [
-      "Developing SQL Databases (Microsoft)",
-      "Algorithm and Programming with C# (Turkcell)",
-      "Logo Netsis 3 Enterprise & Payroll Expertise",
-      "Service Management Administrator"
+      "Artificial Intelligence and Machine Learning — YÖK, 2026",
+      "Cyber Security and Personal Data Protection — Izmir Commodity Exchange, 2026",
+      "Algorithms and Programming with C# — Turkcell Geleceği Yazanlar, 2025",
+      "Logo Netsis 3 Enterprise — Logo Yazılım, 2023",
+      "Logo Netsis 3 Payroll — Logo Yazılım",
+      "Logo Mind Insight Fundamentals — Logo Yazılım",
+      "SQL Database Development and Querying Data with T-SQL — Microsoft, 2022"
     ],
     "skills": [
-      "ASP.NET Core MVC", "MS SQL Server", "Next.js 14", "React.js", "JavaScript", "HTML/CSS", "Dapper", "C#"
+      "C#",
+      ".NET",
+      "ASP.NET Core Web API",
+      "Entity Framework Core",
+      "Dapper",
+      "MS SQL Server",
+      "T-SQL",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Cloudflare Workers",
+      "GitHub Actions",
+      "Logo Netsis ERP",
+      "Git"
     ],
     "interface": {
       "about": "About",
@@ -158,6 +237,7 @@
       "projects": "Projects",
       "certificates": "Certificates",
       "stack": "Stack",
+      "visit": "Open site",
       "version": "VERSION"
     }
   }

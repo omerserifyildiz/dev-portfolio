@@ -19,7 +19,7 @@ const myFont = localFont({
 
 export const metadata = {
   title: "Ömer Şerif Yıldız",
-  description: "Full Stack Developer Portfolio",
+  description: "Yazılım Geliştirme Uzmanı — .NET, React, MS SQL ve Logo Netsis ERP entegrasyonu. İzmir.",
 };
 
 export default function RootLayout({ children }) {
