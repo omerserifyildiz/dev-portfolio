@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
 import Footer from '../ui/Footer'
@@ -14,6 +14,10 @@ export default function ResumeContent({ fullData }) {
   const [lang, setLang] = useState('tr')
   const data = fullData[lang]
   const labels = data.interface
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
 
   return (
     <div className="container">
@@ -54,7 +58,7 @@ function MainContent({ data, labels }) {
     <div className="main-content">
       <SummarySection summary={basics.summary} title={labels.about} />
       <ExperienceSection experience={experience} title={labels.experience} />
-      <ProjectSection projects={projects} title={labels.projects} />
+      <ProjectSection projects={projects} title={labels.projects} visitLabel={labels.visit} />
     </div>
   )
 }
@@ -159,6 +163,13 @@ function ExperienceSection({ experience, title }) {
             </div>
             <div className="job-position">{job.position}</div>
             <p className="paragraph">{job.description}</p>
+            {job.highlights?.length > 0 && (
+              <ul className="job-highlights">
+                {job.highlights.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </div>
@@ -166,19 +177,27 @@ function ExperienceSection({ experience, title }) {
   )
 }
 
-function ProjectSection({ projects, title }) {
+function ProjectSection({ projects, title, visitLabel }) {
   return (
     <section>
       <h2 className="h2-title">{title}</h2>
       <div className="projects-grid">
         {projects.map((project, index) => (
           <div key={index} className="project-card">
-            <h3 className="project-name">{project.name}</h3>
+            <div className="project-header">
+              <h3 className="project-name">{project.name}</h3>
+              {project.period && <span className="project-period">{project.period}</span>}
+            </div>
             <p className="project-tech">
               <span className="tech-dot"></span>
               {project.tech}
             </p>
             <p className="paragraph">{project.description}</p>
+            {project.url && (
+              <a href={project.url} target="_blank" rel="noreferrer" className="project-link">
+                {visitLabel} ↗
+              </a>
+            )}
           </div>
         ))}
       </div>

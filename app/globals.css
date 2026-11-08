@@ -625,6 +625,48 @@ body {
   background-color: var(--accent-color);
 }
 
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.project-period {
+  font-size: 11px;
+  font-family: monospace;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.job-highlights {
+  margin: 10px 0 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.job-highlights li {
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
 .footer {
   margin-top: 48px;
   padding-top: 24px;
