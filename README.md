@@ -41,6 +41,8 @@ Framework ve build adımı yok; tarayıcının doğrudan yüklediği ES modülle
 | Dosya | Görevi |
 | --- | --- |
 | `js/app.js` | dil seçimi, veriyi çekme, sayfayı çizme, yazdır düğmesi |
+| `js/api.js` | `api/resume/{lang}.json` isteği (göreli yol; sunucuda da Pages'te de aynı) |
+| `js/i18n.js` | iki dildeki arayüz metinleri (başlıklar, düğme etiketleri) |
 | `js/render.js` | JSON'u DOM'a çeviriyor (`innerHTML` yok, metinler text node) |
 | `js/dom.js` | `h()` yardımcısı ve SVG ikonlar |
 | `js/segmented.js` | TR/EN seçici: kapsül yayla kayıyor, parmakla sürüklenebiliyor, bırakınca hızına göre oturuyor |
