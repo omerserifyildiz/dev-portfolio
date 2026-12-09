@@ -805,10 +805,6 @@ a.contact-item:hover .icon {
 /* Alt bilgi ------------------------------------------------------------------ */
 
 .page-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .75rem;
   padding-top: 2.25rem;
   color: var(--label-2);
   font-size: .8125rem;
@@ -817,55 +813,6 @@ a.contact-item:hover .icon {
 
 .copyright {
   font-weight: 500;
-}
-
-.build-info {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-}
-
-.build-info a {
-  color: var(--accent);
-}
-
-.build-info a:hover {
-  text-decoration: underline;
-}
-
-.status-indicator {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 10px;
-  height: 10px;
-}
-
-.status-dot-center {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #30d158;
-}
-
-.status-dot-pulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #30d158;
-  opacity: 0;
-}
-
-.motion .status-dot-pulse {
-  animation: pulse 2.4s var(--ease-out) infinite;
-}
-
-@keyframes pulse {
-  0% { opacity: .6; transform: scale(.9); }
-  70%,
-  100% { opacity: 0; transform: scale(2.2); }
 }
 
 .noscript {
@@ -984,12 +931,6 @@ a.contact-item:hover .icon {
 
   .date-badge {
     align-self: auto;
-  }
-
-  .page-footer {
-    flex-direction: row;
-    justify-content: center;
-    gap: 1.5rem;
   }
 }
 

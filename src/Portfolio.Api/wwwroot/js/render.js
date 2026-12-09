@@ -142,6 +142,6 @@ function renderProject(project) {
       h('span', { class: 'tech-dot', 'aria-hidden': 'true' }),
       project.tags.join(' · ')),
     ...project.summary.map((text) => h('p', { class: 'paragraph' }, prose(text))),
-    project.url && h('a', { class: 'project-link', href: project.url }, displayUrl(project.url), icon('arrow')),
+    project.url && h('a', { class: 'project-link', href: project.url, target: '_blank', rel: 'noopener noreferrer' }, displayUrl(project.url), icon('arrow')),
   );
 }

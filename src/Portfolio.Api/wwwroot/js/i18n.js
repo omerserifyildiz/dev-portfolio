@@ -16,8 +16,6 @@ export const labels = {
     themeToDark: 'Koyu temaya geç',
     themeToLight: 'Açık temaya geç',
     loadError: 'İçerik yüklenemedi. Sayfayı yenilemeyi deneyin.',
-    footer: 'Bu sayfa ASP.NET Core Web API, MS SQL Server ve JavaScript ile yazıldı.',
-    source: 'Kaynak kodu',
   },
   en: {
     about: 'About me',
@@ -33,7 +31,5 @@ export const labels = {
     themeToDark: 'Switch to dark theme',
     themeToLight: 'Switch to light theme',
     loadError: 'Could not load the content. Please try refreshing the page.',
-    footer: 'Built with ASP.NET Core Web API, MS SQL Server and JavaScript.',
-    source: 'Source code',
   },
 };

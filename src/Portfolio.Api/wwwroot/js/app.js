@@ -10,6 +10,9 @@ const root = document.documentElement;
 const container = document.getElementById('resume');
 const printButton = document.getElementById('print-button');
 
+// Telif yılı her açılışta tarayıcının saatinden geliyor; yeni yılda elle değiştirmek gerekmiyor.
+document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
 // Animasyonlar yalnızca html.motion varken çalışıyor (site.css).
 // "Hareketi azalt" açıksa yerlerine kısa solmalar geçiyor.
 const syncMotion = () => root.classList.toggle('motion', !prefersReducedMotion());
@@ -55,8 +58,6 @@ function updatePageChrome(lang, { animate = true } = {}) {
   languageControl.select(lang, { animate });
 
   document.getElementById('skip-link').textContent = t.skipLink;
-  document.getElementById('footer-text').textContent = t.footer;
-  document.getElementById('footer-link').textContent = t.source;
   printButton.setAttribute('aria-label', t.print);
   printButton.title = t.print;
   theme.setLabels(t);
@@ -97,7 +98,6 @@ async function show(lang) {
     if (request !== latestRequest) return;
 
     container.replaceChildren(...renderResume(data, t));
-    document.getElementById('copyright').textContent = `© ${new Date().getFullYear()} ${data.profile.fullName}`;
     document.title = `${data.profile.fullName} — ${data.profile.headline}`;
     currentLang = lang;
   } catch (error) {
