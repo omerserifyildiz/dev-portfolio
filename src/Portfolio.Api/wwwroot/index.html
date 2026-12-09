@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Ömer Şerif Yıldız — Yazılım Geliştirme Uzmanı</title>
+  <meta name="description" content="Yazılım Geliştirme Uzmanı. C#, ASP.NET Core Web API, MS SQL Server ve Logo Netsis ERP entegrasyonu. İzmir.">
+  <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16">
+  <link rel="stylesheet" href="css/site.css">
+  <!-- İlk boyamadan önce temayı uygular; modül değil, bilerek senkron. -->
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#resume">İçeriğe geç</a>
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="page-controls">
+      <div class="segmented" id="lang-toggle" role="group" aria-label="Dil / Language">
+        <span class="segmented-thumb" aria-hidden="true"></span>
+        <button class="segmented-option" type="button" data-value="tr" lang="tr" aria-pressed="true">TR</button>
+        <button class="segmented-option" type="button" data-value="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Koyu temaya geç">
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <mask id="theme-moon-mask">
+            <rect width="24" height="24" fill="#fff"/>
+            <circle class="theme-moon-bite" cx="25" cy="-1" r="6.5" fill="#000"/>
+          </mask>
+          <circle class="theme-core" cx="12" cy="12" r="4.5" fill="currentColor" mask="url(#theme-moon-mask)"/>
+          <g class="theme-rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/>
+            <path d="M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42M5.28 18.72l1.42-1.42M17.3 6.7l1.42-1.42"/>
+          </g>
+        </svg>
+      </button>
+
+      <button class="icon-button" id="print-button" type="button" aria-label="Yazdır veya PDF olarak kaydet">
+        <svg class="print-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M7 8V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V8"/>
+          <path d="M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <path class="print-paper" d="M7 14h10v6a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <main class="glass-card" id="resume" tabindex="-1" aria-busy="true">
+      <div class="status" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="visually-hidden">Yükleniyor…</span>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <span class="copyright" id="copyright">© Ömer Şerif Yıldız</span>
+      <span class="build-info">
+        <span class="status-indicator" aria-hidden="true">
+          <span class="status-dot-pulse"></span>
+          <span class="status-dot-center"></span>
+        </span>
+        <span id="footer-text">Bu sayfa ASP.NET Core Web API, MS SQL Server ve JavaScript ile yazıldı.</span>
+        <a id="footer-link" href="https://github.com/omerserifyildiz/dev-portfolio">Kaynak kodu</a>
+      </span>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">
+      Bu sayfa içeriği JavaScript ile yüklüyor.
+      <a href="https://www.linkedin.com/in/omerserifyildiz">LinkedIn</a> ·
+      <a href="https://github.com/omerserifyildiz">GitHub</a>
+    </p>
+  </noscript>
+</body>
+</html>

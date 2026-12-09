@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  # Yalnızca bu job içinde açılıp kapanan SQL Server container'ının şifresi.
+  SQL_SERVER: Server=localhost,1433;User Id=sa;Password=Portfolio_ci_2026!;TrustServerCertificate=True
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: Portfolio_ci_2026!
+        ports:
+          - 1433:1433
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      # Container hazır olana kadar DatabaseDeployer bağlantıyı tekrar deniyor.
+      - name: Create database
+        run: dotnet run --project src/Portfolio.Database -c Release --no-build -- "$SQL_SERVER;Database=Portfolio"
+
+      - name: Test
+        run: dotnet test --no-build -c Release
+        env:
+          PORTFOLIO_TEST_DB: ${{ env.SQL_SERVER }};Database=Portfolio_Tests
+
+      # GitHub Pages sunucu tarafı çalıştıramadığı için API'yi burada ayağa kaldırıp
+      # cevaplarını statik dosya olarak yazıyoruz. Ön yüz her iki ortamda da
+      # api/resume/{lang}.json adresini istiyor.
+      - name: Export static site
+        env:
+          ConnectionStrings__Portfolio: ${{ env.SQL_SERVER }};Database=Portfolio
+          ASPNETCORE_URLS: http://localhost:5080
+        run: |
+          dotnet src/Portfolio.Api/bin/Release/net10.0/Portfolio.Api.dll --contentRoot "$GITHUB_WORKSPACE/src/Portfolio.Api" &
+          API_PID=$!
+
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:5080/api/resume/tr.json > /dev/null && break
+            sleep 1
+          done
+
+          mkdir -p site/api/resume
+          cp -r src/Portfolio.Api/wwwroot/. site/
+          for lang in tr en; do
+            curl -sf "http://localhost:5080/api/resume/$lang.json" -o "site/api/resume/$lang.json"
+          done
+          touch site/.nojekyll
+
+          kill $API_PID
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

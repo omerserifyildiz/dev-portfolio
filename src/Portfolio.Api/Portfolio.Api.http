@@ -1,0 +1,13 @@
+@host = http://localhost:5208
+
+GET {{host}}/api/resume/tr
+Accept: application/json
+
+###
+
+GET {{host}}/api/resume/en.json
+
+###
+
+# Desteklenmeyen dil: 404
+GET {{host}}/api/resume/de
