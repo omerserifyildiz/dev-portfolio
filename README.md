@@ -1,53 +1,57 @@
 # dev-portfolio
 
-Kişisel özgeçmiş sayfamın kaynak kodu. Sayfanın kendisi burada: https://omerserifyildiz.github.io/dev-portfolio/
+Kişisel özgeçmiş sayfamın kaynak kodu. [Canlı siteyi aç](https://omerserifyildiz.github.io/dev-portfolio/)
 
-İlk sürümü 2025'in sonunda Next.js ile yapmıştım. Sonra her gün işte kullandığım araçlarla baştan yazmaya karar verdim: ASP.NET Core Web API, Dapper ve MS SQL Server. Bir özgeçmiş sayfası için biraz fazla olduğunun farkındayım. Ama profilime bakan biri günlük işimde nasıl kod yazdığımı merak ederse, küçük ve okunabilir bir örneğini burada bulsun istedim.
+İlk sürümü 2025’in sonunda Next.js ile hazırladım. Sonra sayfayı işte her gün kullandığım araçlarla baştan yazmak istedim. Bir özgeçmiş için ASP.NET Core Web API, Dapper ve SQL Server biraz fazla gelebilir. Yine de kodu inceleyen birinin, küçük bir proje üzerinden günlük işimde nasıl çalıştığımı görebilmesi fikri hoşuma gitti.
 
-## Nasıl çalışıyor
+## Sayfa nasıl çalışıyor?
 
-Sayfadaki bütün metinler Türkçe ve İngilizce olarak veritabanında duruyor. API tek bir saklı yordamı çağırıyor ve seçilen dildeki özgeçmişi JSON olarak döndürüyor. Ön yüz de sayfayı bu JSON'dan çiziyor. Ön yüzde framework ya da build adımı yok, tarayıcının doğrudan yüklediği birkaç JavaScript modülünden ibaret.
+Özgeçmişin Türkçe ve İngilizce metinlerini SQL Server’da tutuyorum. API, seçilen dil için gereken verileri Dapper ile tek seferde alıp JSON olarak döndürüyor. Tarayıcı da bu verilerle sayfayı oluşturuyor. Ön yüzde birkaç JavaScript modülü var. Tarayıcı bunları doğrudan yüklediği için ayrıca bir build adımı gerekmiyor.
 
-İşin tek tuhaf yanı yayın. GitHub Pages sunucu tarafında kod çalıştıramıyor. Bu yüzden her push'ta GitHub Actions bir SQL Server container'ı açıyor, veritabanını kuruyor ve testleri koşuyor. Ardından API'yi ayağa kaldırıp iki dilin cevabını dosyaya yazıyor. Pages'e giden şey bu statik dosyalar. Ön yüz her iki durumda da aynı adresi (`api/resume/tr.json`) istediği için karşısında gerçek bir API mi yoksa bir dosya mı olduğunu bilmiyor.
+GitHub Pages yalnızca statik dosyalar sunabiliyor. Bu yüzden her push’ta GitHub Actions bir SQL Server container’ı başlatıyor, veritabanını hazırlıyor ve testleri çalıştırıyor. Ardından API’yi başlatıp Türkçe ve İngilizce yanıtları ayrı JSON dosyalarına kaydediyor. Bu dosyalar siteyle birlikte yayımlanıyor. Örneğin Türkçe özgeçmişin adresi her iki ortamda da `api/resume/tr.json`. Bu adresi yerelde API karşılıyor, yayında ise tarayıcı hazır dosyayı okuyor.
 
-```text
-src/Portfolio.Api          Web API ve ön yüz (wwwroot altında)
-src/Portfolio.Database     SQL scriptleri ve onları sırayla çalıştıran küçük bir konsol uygulaması
-tests/Portfolio.Api.Tests  xUnit testleri
-```
+## Kodda ne nerede?
 
-## Üzerinde biraz durduğum yerler
+| Klasör | İçeriği |
+| --- | --- |
+| `src/Portfolio.Api` | Web API ve `wwwroot` altındaki ön yüz dosyaları |
+| `src/Portfolio.Database` | Veritabanını hazırlayan SQL dosyaları ve bunları sırayla çalıştıran konsol uygulaması |
+| `tests/Portfolio.Api.Tests` | xUnit testleri |
 
-Seed scriptinde her metnin Türkçesi ile İngilizcesi aynı satırda yazılı. Bir cümleyi güncellerken çevirisini unutmak böylece zorlaşıyor. Yine de unutursam `Every_item_exists_in_both_languages` testi yakalıyor.
+## Üzerinde durduğum birkaç detay
 
-Saklı yordam, sayfanın ihtiyacı olan her şeyi tek çağrıda birkaç result set olarak döndürüyor. Dil parametresini kolonla aynı tipte (`CHAR(2)`) gönderiyorum ki SQL Server arka planda tip dönüşümü yapmasın.
+Türkçe ve İngilizce metinleri SQL dosyasında yan yana yazdım. Bir cümleyi değiştirirken çevirisini de aynı satırda görüyorum. `Every_item_exists_in_both_languages` testi de her öğenin iki dilde karşılığı olduğunu kontrol ediyor. API tarafında dil kodunu veritabanındaki alanla aynı tipte (`CHAR(2)`) gönderiyorum. Böylece SQL Server’ın sorgu sırasında ek bir tip dönüşümü yapmasına gerek kalmıyor.
 
-TR/EN seçicisi ve tema geçişleri için küçük bir yay animasyonu motoru yazdım. Apple arayüzlerindeki o yumuşak hissi yakalamaya çalıştım. Sistemde "hareketi azalt" açıksa animasyonlar kapanıyor.
+Dil ve tema seçicilerindeki geçişler için yay hareketini taklit eden küçük bir animasyon yazdım. Cihazda “hareketi azalt” ayarı açıksa geçişler anında tamamlanıyor.
 
-Sayfayı yazdırınca ya da PDF olarak kaydedince iki sayfalık düzgün bir A4 özgeçmiş çıkıyor. Başvuru sistemleri metni doğru okuyabilsin diye baskı stillerinde birkaç küçük ayar var.
+Özgeçmişi PDF olarak göndermek istediğimde tarayıcının yazdırma seçeneğini kullanıyorum. Baskı düzenini iki A4 sayfasına sığacak şekilde hazırladım. Metnin sırasını da işe alım sistemlerinin okuyabileceği şekilde düzenledim.
 
-## Kendi bilgisayarında çalıştırmak
+## Bilgisayarında çalıştırmak için
 
-.NET 10 SDK ve SQL Server LocalDB yeterli. LocalDB, Visual Studio ile birlikte geliyor.
+Yerelde çalıştırmak için .NET 10 SDK ve SQL Server LocalDB gerekiyor. LocalDB’yi Visual Studio ile birlikte kurabilirsin. Projenin ana klasöründe şu iki komutu sırayla çalıştırman yeterli.
 
 ```powershell
 dotnet run --project src/Portfolio.Database
 dotnet run --project src/Portfolio.Api
 ```
 
-İlk komut LocalDB'de `Portfolio` veritabanını kuruyor, ikincisi siteyi http://localhost:5208 adresinde açıyor. Swagger da `/swagger` adresinde. Başka bir SQL Server kullanmak istersen bağlantı cümlesini ilk komuta parametre olarak verebilirsin:
+İlk komut LocalDB’de `Portfolio` veritabanını hazırlar. İkinci komut API’yi başlatır. Siteye [localhost:5208](http://localhost:5208), Swagger’a ise [localhost:5208/swagger](http://localhost:5208/swagger) adresinden ulaşabilirsin.
+
+Veritabanını başka bir SQL Server üzerinde kurmak istersen ilk komuta bağlantı bilgisini ekleyebilirsin.
 
 ```powershell
 dotnet run --project src/Portfolio.Database -- "Server=.;Database=Portfolio;Trusted_Connection=True;TrustServerCertificate=True"
 ```
 
-Testler için `dotnet test` yeterli. Veritabanına bağlanan testler yalnızca `PORTFOLIO_TEST_DB` tanımlıysa çalışıyor, değilse atlanıyor:
+### Testler
+
+Testleri `dotnet test` ile çalıştırabilirsin. Veritabanına bağlanan testler, `PORTFOLIO_TEST_DB` tanımlıysa çalışır. Bu değişkeni tanımlamazsan yalnızca o testler atlanır.
 
 ```powershell
 $env:PORTFOLIO_TEST_DB = "Server=(localdb)\MSSQLLocalDB;Database=Portfolio_Tests;Trusted_Connection=True;TrustServerCertificate=True"
 dotnet test
 ```
 
-## İçeriği güncellemek
+## Özgeçmişi nasıl güncelliyorum?
 
-Özgeçmişte bir şeyi değiştirmem gerektiğinde `src/Portfolio.Database/Scripts/003_seed.sql` dosyasını düzenleyip `main` dalına push ediyorum. Gerisini CI hallediyor.
+Metinleri değiştirmek için `src/Portfolio.Database/Scripts/003_seed.sql` dosyasını düzenleyip değişiklikleri `main` dalına gönderiyorum. GitHub Actions iki dilin dosyalarını yeniden oluşturup siteyi yayımlıyor.
